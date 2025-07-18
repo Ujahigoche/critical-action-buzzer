@@ -1,16 +1,16 @@
 import { Link, useLocation } from "react-router";
-import { Grid3X3, FileText, Clock, LogOut } from "lucide-react";
+import { Grid3X3, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navigationItems = [
   { id: "home", label: "Home", icon: Grid3X3, path: "/" },
-  {
-    id: "issues",
-    label: "My Issues",
-    icon: FileText,
-    path: "/issues",
-  },
-  { id: "history", label: "History", icon: Clock, path: "/history" },
+  // {
+  //   id: "issues",
+  //   label: "My Issues",
+  //   icon: FileText,
+  //   path: "/issues",
+  // },
+  // { id: "history", label: "History", icon: Clock, path: "/history" },
   // { id: "settings", label: "Settings", icon: Settings, path: "/dashboard/settings" },
 ];
 

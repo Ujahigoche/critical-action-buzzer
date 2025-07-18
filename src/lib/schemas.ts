@@ -59,6 +59,11 @@ export const panicSchema = z
     urgency: z.enum(Urgency, {
       error: "Please select a valid Urgency",
     }),
+
+    sysAidTicket: z
+      .string()
+      .min(7, "Sys Aid ticket ID must be at least 7 digits")
+      .regex(/^\d+$/, "Must contain only numbers"),
   })
   .refine(
     (data) => {

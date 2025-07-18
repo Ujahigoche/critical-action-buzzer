@@ -1,8 +1,9 @@
 
 export default function IssuesPage() {
   return (
-    <main className="flex h-[calc(100%-6rem)] justify-center items-center font-poppins text-lg">
-      Issues Page
+    <main className="w-11/12 mx-auto border border-red-500 font-poppins">
+      <h1 className="font-semibold text-3xl text-[#023448] mt-20">My Issues</h1>
+      <div className="flex border border-red-500 mt-2.5"></div>
     </main>
   );
 }

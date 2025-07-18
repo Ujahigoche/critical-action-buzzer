@@ -1,8 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import DashboardPage from "./pages/DashboardPage";
 import SidebarLayout from "./components/SidebarLayout";
-import IssuesPage from "./pages/IssuesPage";
-import HistoryPage from "./pages/HistoryPage";
+// import IssuesPage from "./pages/IssuesPage";
+// import HistoryPage from "./pages/HistoryPage";
 import LoginPage from "./pages/LoginPage";
 import PanicFormPage from "./pages/PanicFormPage";
 
@@ -12,17 +12,16 @@ export const router = createBrowserRouter([
     element: <SidebarLayout />,
     children: [
       { index: true, element: <DashboardPage /> },
-      { path: "issues", element: <IssuesPage /> },
-      { path: "history", element: <HistoryPage /> },
-  
-    ]
+      // { path: "issues", element: <IssuesPage /> },
+      // { path: "history", element: <HistoryPage /> },
+    ],
   },
   {
     path: "login",
-    element: <LoginPage/>
+    element: <LoginPage />,
   },
   {
     path: "panicForm",
-    element: <PanicFormPage/>
-  }
+    element: <PanicFormPage />,
+  },
 ]);
