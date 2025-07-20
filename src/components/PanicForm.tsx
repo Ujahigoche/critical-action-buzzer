@@ -1,7 +1,7 @@
 import { Impact, panicSchema, Urgency } from "@/lib/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import type { z } from "zod";
+import { z } from "zod";
 
 import {
   Form,
@@ -21,6 +21,7 @@ import {
 import { SubmitButton } from "./SubmitButton";
 
 import { Categories } from "@/lib/schemas";
+
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 
@@ -34,13 +35,12 @@ export default function PanicForm() {
       impact: undefined,
       description: "",
       urgency: undefined,
-      sysAidTicket: ""
+      sysAidTicket: "",
     },
   });
 
   // 2. Define a submit handler.
   async function onSubmit(values: z.infer<typeof panicSchema>) {
-
     alert(JSON.stringify(values, null, 2));
   }
 

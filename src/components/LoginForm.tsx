@@ -1,7 +1,7 @@
 import { loginSchema } from "@/lib/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import type { z } from "zod";
+import { z } from "zod";
 
 import {
   Form,
@@ -15,7 +15,44 @@ import { SubmitButton } from "./SubmitButton";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { PasswordInput } from "./ui/password-input";
 
+import useLogin from "@/api/useLogin";
+import useAuthStore from "@/stores/useAuthStore";
+import { useNavigate } from "react-router";
+
 export default function LoginForm() {
+  const navigate = useNavigate();
+
+  // Get the setAuth function from your Zustand store
+  const setAuth = useAuthStore((state) => state.setAuth);
+
+  // Set up the login mutation with success and error handlers
+  const { isPending, mutate: Login } = useLogin({
+    onSuccess: (data) => {
+      // This runs when the API call succeeds
+      console.log("Login successful:", data);
+
+      // Update your auth store with the response data
+      // Assuming your LoginResponse has token and email fields
+      setAuth(data.token, data.email);
+
+      // Redirect to dashboard or protected route
+      navigate("/"); // adjust route as needed
+    },
+    onError: (error) => {
+      // This runs when the API call fails
+      console.error("Login failed:", JSON.stringify(error, null, 2));
+
+      // You could show a toast notification here
+      // or set form errors
+      const errorMessage =
+        error.response?.data?.errorMessage ||
+        "Sorry, there has been an error on our end. Try again later";
+
+      console.log(JSON.stringify(errorMessage));
+      form.setError("root", { message: errorMessage });
+    },
+  });
+
   // 1. Define your form.
   const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
@@ -27,10 +64,12 @@ export default function LoginForm() {
 
   // 2. Define a submit handler.
   function onSubmit(values: z.infer<typeof loginSchema>) {
-    // Do something with the form values.
-    // ✅ This will be type-safe and validated.
-    console.log(values);
-    alert(JSON.stringify(values, null, 2));
+    // // Do something with the form values.
+    // // ✅ This will be type-safe and validated.
+    // alert(JSON.stringify(values, null, 2));
+
+    // Trigger the login mutation with form data
+    Login(values);
   }
 
   return (
@@ -69,10 +108,17 @@ export default function LoginForm() {
                 </FormItem>
               )}
             />
+            {/* Display any root-level errors (like login failures) */}
+            {form.formState.errors.root && (
+              <div className="text-destructive text-sm bg-red-200 p-3 rounded-sm">
+                {form.formState.errors.root.message}
+              </div>
+            )}
             <SubmitButton
               type="submit"
               className="w-full h-12 text-base"
-              // isLoading={true}
+              isLoading={isPending}
+              submittingText="Logging in ..."
             >
               Log In
             </SubmitButton>
