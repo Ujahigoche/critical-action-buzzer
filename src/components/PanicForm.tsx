@@ -1,4 +1,4 @@
-import { Impact, panicSchema, Urgency } from "@/lib/schemas";
+import { panicSchema } from "@/lib/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -20,14 +20,23 @@ import {
 } from "@/components/ui/select";
 import { SubmitButton } from "./SubmitButton";
 
-import { Categories } from "@/lib/schemas";
+import { CategoryOptions, ImpactOptions, UrgencyOptions } from "@/lib/schemas";
 
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
+import type { PanicPayload, PanicPayloadWithEmail } from "@/lib/types";
+import { useNavigate } from "react-router";
+import useAuthStore from "@/stores/useAuthStore";
+import usePanic from "@/api/usePanic";
+import { toast } from "sonner";
 
 export default function PanicForm() {
+  const navigate = useNavigate();
+
+  // Get the userEmail function from your Zustand store
+  const userEmail = useAuthStore((state) => state.user_email);
   // 1. Define your form.
-  const form = useForm<z.infer<typeof panicSchema>>({
+  const form = useForm<PanicPayload>({
     resolver: zodResolver(panicSchema),
     defaultValues: {
       category: undefined,
@@ -39,9 +48,40 @@ export default function PanicForm() {
     },
   });
 
+  // Set up the login mutation with success and error handlers
+  const { isPending, mutate: PanicSubmit } = usePanic({
+    onSuccess: (data) => {
+      // This runs when the API call succeeds
+      console.log(JSON.stringify(data, null, 2));
+
+      // Redirect to dashboard or protected route
+      navigate("/"); // adjust route as needed
+      toast.success(data.panic_report_msg);
+    },
+    onError: (error) => {
+      // This runs when the API call fails
+      console.error(JSON.stringify(error, null, 2));
+
+      // You could show a toast notification here
+      // or set form errors
+      // const errorMessage =
+      //   error.response?.data?.errorMessage ||
+      //   "Sorry, there has been an error on our end. Try again later";
+
+      toast.error("Sorry, there has been an error on our end. Try again later");
+    },
+  });
+
   // 2. Define a submit handler.
   async function onSubmit(values: z.infer<typeof panicSchema>) {
-    alert(JSON.stringify(values, null, 2));
+    const formSubmit: PanicPayloadWithEmail = {
+      userEmail: userEmail!,
+      ...values,
+    };
+
+    // alert(JSON.stringify(formSubmit, null, 2));
+
+    PanicSubmit(formSubmit);
   }
 
   return (
@@ -73,9 +113,9 @@ export default function PanicForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {Categories.map((x, index) => (
-                    <SelectItem key={index} value={x}>
-                      {x}{" "}
+                  {CategoryOptions.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -85,7 +125,7 @@ export default function PanicForm() {
           )}
         />
 
-        {/* Account Number */}
+        {/* Ticket ID */}
         <FormField
           control={form.control}
           name="sysAidTicket"
@@ -142,9 +182,9 @@ export default function PanicForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {Impact.map((x, index) => (
-                    <SelectItem key={index} value={x}>
-                      {x}{" "}
+                  {ImpactOptions.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -169,9 +209,9 @@ export default function PanicForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {Urgency.map((x, index) => (
-                    <SelectItem key={index} value={x}>
-                      {x}{" "}
+                  {UrgencyOptions.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -204,7 +244,7 @@ export default function PanicForm() {
           <SubmitButton
             type="submit"
             className=" h-[4.4rem]  w-52 text-base bg-input-ring"
-            // isLoading={true}
+            isLoading={isPending}
           >
             Submit
           </SubmitButton>

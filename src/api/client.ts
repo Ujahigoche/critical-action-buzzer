@@ -9,7 +9,7 @@ const apiClient = axios.create({
 
 // before each request, grab the token from our Zustand store
 apiClient.interceptors.request.use((config) => {
-  const token = useAuthStore.getState().token;
+  const token = useAuthStore.getState().access_token;
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }

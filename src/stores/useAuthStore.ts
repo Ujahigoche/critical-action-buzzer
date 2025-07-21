@@ -5,10 +5,19 @@ import { persist } from "zustand/middleware";
 const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
-      token: null,
-      email: null,
-      setAuth: (token, email) => set({ token, email }),
-      logout: () => set({ token: null, email: null }),
+      access_token: null,
+      user_email: null,
+      expires_at: null,
+      login_msg: null,
+      setAuth: (access_token, user_email, expires_at, login_msg) =>
+        set({ access_token, user_email, expires_at, login_msg }),
+      logout: () =>
+        set({
+          access_token: null,
+          user_email: null,
+          expires_at: null,
+          login_msg: null,
+        }),
     }),
     {
       name: "auth-storage", // localStorage key
@@ -16,4 +25,4 @@ const useAuthStore = create<AuthState>()(
   )
 );
 
-export default useAuthStore
+export default useAuthStore;

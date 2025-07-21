@@ -18,6 +18,7 @@ import { PasswordInput } from "./ui/password-input";
 import useLogin from "@/api/useLogin";
 import useAuthStore from "@/stores/useAuthStore";
 import { useNavigate } from "react-router";
+import { toast } from "sonner";
 
 export default function LoginForm() {
   const navigate = useNavigate();
@@ -33,10 +34,16 @@ export default function LoginForm() {
 
       // Update your auth store with the response data
       // Assuming your LoginResponse has token and email fields
-      setAuth(data.token, data.email);
+      setAuth(
+        data.access_token,
+        data.user_email,
+        data.login_msg,
+        data.expires_at
+      );
 
       // Redirect to dashboard or protected route
       navigate("/"); // adjust route as needed
+      toast.success("Login Successful");
     },
     onError: (error) => {
       // This runs when the API call fails
@@ -45,10 +52,8 @@ export default function LoginForm() {
       // You could show a toast notification here
       // or set form errors
       const errorMessage =
-        error.response?.data?.errorMessage ||
+        error.response?.data.login_msg ||
         "Sorry, there has been an error on our end. Try again later";
-
-      console.log(JSON.stringify(errorMessage));
       form.setError("root", { message: errorMessage });
     },
   });

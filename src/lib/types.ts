@@ -2,9 +2,16 @@ import { z } from "zod";
 import type { panicSchema } from "./schemas";
 
 export interface AuthState {
-  token: string | null;
-  email: string | null;
-  setAuth: (token: string, email: string) => void;
+  user_email: string | null;
+  login_msg: string | null;
+  access_token: string | null;
+  expires_at: string | null;
+  setAuth: (
+    access_token: string,
+    user_email: string,
+    login_msg: string,
+    expires_at: string
+  ) => void;
   logout: () => void;
 }
 
@@ -14,15 +21,17 @@ export interface LoginPayload {
 }
 
 export interface LoginResponse {
-  token: string;
-  email: string;
+  user_email: string;
+  login_msg: string;
+  access_token: string;
+  expires_at: string;
 }
 
 export type ErrorResponse = {
-  apiPath: string;
-  errorCode: "100 CONTINUE";
-  errorMessage: string;
-  errorTime: string;
+  user_email: null;
+  login_msg: string;
+  access_token: null;
+  expires_at: string;
 };
 
 export type PanicPayload = z.infer<typeof panicSchema>;
@@ -30,4 +39,10 @@ export type PanicPayload = z.infer<typeof panicSchema>;
 // 2. Create an extended type with email
 export type PanicPayloadWithEmail = PanicPayload & {
   userEmail: string;
+};
+
+export type PanicResponse = {
+  success: true;
+  panic_report_msg: string;
+  status_code: number;
 };

@@ -5,11 +5,16 @@ import SidebarLayout from "./components/SidebarLayout";
 // import HistoryPage from "./pages/HistoryPage";
 import LoginPage from "./pages/LoginPage";
 import PanicFormPage from "./pages/PanicFormPage";
+import RequireAuth from "./components/RequireAuth";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <SidebarLayout />,
+    element: (
+      <RequireAuth>
+        <SidebarLayout />
+      </RequireAuth>
+    ),
     children: [
       { index: true, element: <DashboardPage /> },
       // { path: "issues", element: <IssuesPage /> },
@@ -22,6 +27,10 @@ export const router = createBrowserRouter([
   },
   {
     path: "panicForm",
-    element: <PanicFormPage />,
+    element: (
+      <RequireAuth>
+        <PanicFormPage />
+      </RequireAuth>
+    ),
   },
 ]);
