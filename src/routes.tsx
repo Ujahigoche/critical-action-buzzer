@@ -33,4 +33,8 @@ export const router = createBrowserRouter([
       </RequireAuth>
     ),
   },
-]);
+]
+, {
+  basename:"/ca-buzzer"
+}
+);

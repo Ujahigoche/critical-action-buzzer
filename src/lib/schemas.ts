@@ -80,7 +80,7 @@ export const panicSchema = z
       error: "Please select a valid Category",
     }),
 
-    accountNumber: z
+    account_number: z
       .string()
       .min(10, "Account number must be 10 digits")
       .max(10, "Account number must be 10 digits")
@@ -99,7 +99,7 @@ export const panicSchema = z
       error: "Please select a valid Urgency",
     }),
 
-    sysAidTicket: z
+    sysaid_ticket: z
       .string()
       .min(7, "Sys Aid ticket ID must be at least 7 digits")
       .regex(/^\d+$/, "Must contain only numbers"),

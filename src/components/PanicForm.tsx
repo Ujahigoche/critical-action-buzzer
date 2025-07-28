@@ -34,17 +34,17 @@ export default function PanicForm() {
   const navigate = useNavigate();
 
   // Get the userEmail function from your Zustand store
-  const userEmail = useAuthStore((state) => state.user_email);
+  const user_email = useAuthStore((state) => state.user_email);
   // 1. Define your form.
   const form = useForm<PanicPayload>({
     resolver: zodResolver(panicSchema),
     defaultValues: {
       category: undefined,
-      accountNumber: "",
+      account_number: "",
       impact: undefined,
       description: "",
       urgency: undefined,
-      sysAidTicket: "",
+      sysaid_ticket: "",
     },
   });
 
@@ -75,7 +75,7 @@ export default function PanicForm() {
   // 2. Define a submit handler.
   async function onSubmit(values: z.infer<typeof panicSchema>) {
     const formSubmit: PanicPayloadWithEmail = {
-      userEmail: userEmail!,
+      user_email: user_email!,
       ...values,
     };
 
@@ -128,7 +128,7 @@ export default function PanicForm() {
         {/* Ticket ID */}
         <FormField
           control={form.control}
-          name="sysAidTicket"
+          name="sysaid_ticket"
           render={({ field }) => (
             <FormItem className="col-span-2 sm:col-span-1">
               <FormLabel className="font-semibold text-black">
@@ -149,7 +149,7 @@ export default function PanicForm() {
         {/* Account Number */}
         <FormField
           control={form.control}
-          name="accountNumber"
+          name="account_number"
           render={({ field }) => (
             <FormItem className="col-span-2 sm:col-span-1">
               <FormLabel className="font-semibold text-black">

@@ -38,7 +38,7 @@ export type PanicPayload = z.infer<typeof panicSchema>;
 
 // 2. Create an extended type with email
 export type PanicPayloadWithEmail = PanicPayload & {
-  userEmail: string;
+  user_email: string;
 };
 
 export type PanicResponse = {
