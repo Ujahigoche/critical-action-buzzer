@@ -141,11 +141,10 @@ export default function PanicForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {CategoryOptions.map((opt) => (
-                    <SelectItem key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </SelectItem>
-                  ))}
+                  <SelectItem value="48">48 Hours</SelectItem>
+                  <SelectItem value="72">72 Hours</SelectItem>
+                  <SelectItem value="96">96 Hours</SelectItem>
+                  <SelectItem value="120">120 Hours</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -219,8 +218,6 @@ export default function PanicForm() {
             </FormItem>
           )}
         />
-
-        {/* Urgency */}
 
         <FormField
           control={form.control}
