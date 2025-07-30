@@ -6,6 +6,8 @@ import SidebarLayout from "./components/SidebarLayout";
 import LoginPage from "./pages/LoginPage";
 import PanicFormPage from "./pages/PanicFormPage";
 import RequireAuth from "./components/RequireAuth";
+import IssuesPage from "./pages/IssuesPage";
+import HistoryPage from "./pages/HistoryPage";
 
 export const router = createBrowserRouter([
   {
@@ -17,8 +19,8 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <DashboardPage /> },
-      // { path: "issues", element: <IssuesPage /> },
-      // { path: "history", element: <HistoryPage /> },
+      { path: "issues", element: <IssuesPage /> },
+      { path: "history", element: <HistoryPage /> },
     ],
   },
   {

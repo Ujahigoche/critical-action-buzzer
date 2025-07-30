@@ -125,28 +125,35 @@ export default function PanicForm() {
           )}
         />
 
-        {/* Ticket ID */}
+        {/* Duration */}
         <FormField
           control={form.control}
-          name="sysaid_ticket"
+          name="category"
           render={({ field }) => (
-            <FormItem className="col-span-2 sm:col-span-1">
+            <FormItem className="col-span-2">
               <FormLabel className="font-semibold text-black">
-                SysAid Ticket ID
+                Duration of Issue Logged
               </FormLabel>
-              <FormControl>
-                <Input
-                  className="border-input-ring"
-                  placeholder="Input the SysAid Ticket"
-                  {...field}
-                />
-              </FormControl>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger className="w-full border-input-ring">
+                    <SelectValue placeholder="48 Hours +" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {CategoryOptions.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}
         />
-
-        {/* Account Number */}
+        {/* Ticket ID */}
+          {/* Account Number */}
         <FormField
           control={form.control}
           name="account_number"
@@ -168,7 +175,6 @@ export default function PanicForm() {
         />
 
         {/* Impact */}
-
         <FormField
           control={form.control}
           name="impact"
@@ -193,6 +199,28 @@ export default function PanicForm() {
             </FormItem>
           )}
         />
+
+        <FormField
+          control={form.control}
+          name="sysaid_ticket"
+          render={({ field }) => (
+            <FormItem className="col-span-2 sm:col-span-1">
+              <FormLabel className="font-semibold text-black">
+                SysAid Ticket ID
+              </FormLabel>
+              <FormControl>
+                <Input
+                  className="border-input-ring"
+                  placeholder="Input the SysAid Ticket"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        {/* Urgency */}
 
         <FormField
           control={form.control}
