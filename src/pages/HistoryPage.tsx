@@ -135,7 +135,7 @@ const History = () => {
   }
 
   return (
-    <div className="h-screen bg-gray-50 flex flex-col overflow-hidden">
+    <div className="h-screen bg-white flex flex-col overflow-hidden">
       <div className="flex-shrink-0 px-8 py-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <h1 className="text-3xl font-semibold text-gray-900 m-0">History</h1>

@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/select";
 import { SubmitButton } from "./SubmitButton";
 
-import { CategoryOptions, ImpactOptions, UrgencyOptions } from "@/lib/schemas";
+import { CategoryOptions, ImpactOptions, } from "@/lib/schemas";
 
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
@@ -43,6 +43,7 @@ export default function PanicForm() {
       account_number: "",
       impact: undefined,
       description: "",
+      current_resolver: "",
       urgency: undefined,
       sysaid_ticket: "",
     },
@@ -85,6 +86,8 @@ export default function PanicForm() {
   }
 
   return (
+
+    
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
@@ -151,7 +154,7 @@ export default function PanicForm() {
             </FormItem>
           )}
         />
-        {/* Ticket ID */}
+        
           {/* Account Number */}
         <FormField
           control={form.control}
@@ -199,6 +202,7 @@ export default function PanicForm() {
           )}
         />
 
+        {/* SysAid Ticket */}
         <FormField
           control={form.control}
           name="sysaid_ticket"
@@ -219,28 +223,22 @@ export default function PanicForm() {
           )}
         />
 
+        {/* current resolver */}
         <FormField
           control={form.control}
-          name="urgency"
+          name="current_resolver"
           render={({ field }) => (
             <FormItem className="col-span-2 sm:col-span-1">
               <FormLabel className="font-semibold text-black">
-                Urgency
+                Current Resolver(Sysaid)
               </FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger className="w-full border-input-ring">
-                    <SelectValue placeholder="Select an Urgency" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {UrgencyOptions.map((opt) => (
-                    <SelectItem key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <FormControl>
+                <Input
+                  className="border-input-ring"
+                  placeholder="Ojo Toluwani"
+                  {...field}
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )}
