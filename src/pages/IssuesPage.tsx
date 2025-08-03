@@ -1,6 +1,6 @@
 "use client"
 
-import { FilePlus } from "lucide-react"
+// import { FilePlus } from "lucide-react"
 
 interface Issue {
   id: string
@@ -130,23 +130,23 @@ const MyIssues = () => {
     }
   }
 
-  const handleExport = () => {
-    console.log("Exporting issues...")
-  }
+  // const handleExport = () => {
+  //   console.log("Exporting issues...")
+  // }
 
   return (
     <div className="h-screen bg-white flex flex-col overflow-hidden">
       <div className="flex-shrink-0 px-8 py-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <h1 className="text-3xl font-semibold text-gray-900 m-0">My Issues</h1>
-          <button
+          {/* <button
             onClick={handleExport}
             className="inline-flex items-center gap-3 px-6 py-3 text-white border-none rounded-lg text-base font-semibold cursor-pointer transition-colors duration-200 self-start hover:opacity-90 md:self-auto"
             style={{ backgroundColor: "#1F5D9F" }}
           >
             <FilePlus className="w-5 h-5" />
             Export
-          </button>
+          </button> */}
         </div>
       </div>
 

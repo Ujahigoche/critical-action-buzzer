@@ -1,8 +1,8 @@
 import { Outlet } from "react-router";
 import Sidebar from "./Sidebar";
-import ecobankHeader from "@/assets/ecobank-header.svg";
-import { Button } from "../ui/button";
-import useAuthStore from "@/stores/useAuthStore";
+// import ecobankHeader from "@/assets/ecobank-header.svg";
+// import { Button } from "../ui/button";
+// import useAuthStore from "@/stores/useAuthStore";
 
 export default function SidebarLayout() {
   return (
@@ -18,11 +18,11 @@ export default function SidebarLayout() {
 
 function Header() {
   // Get the setAuth function from your Zustand store
-  const logout = useAuthStore((state) => state.logout);
+  // const logout = useAuthStore((state) => state.logout);
   return (
     <header className=" w-full  h-24 border-b-2 border-[#0082BB] flex justify-between items-center px-12">
-      <img src={ecobankHeader} />
-      <Button
+      {/* <img src={ecobankHeader} /> */}
+      {/* <Button
         variant={"ghost"}
         className="cursor-pointer"
         onClick={() => {
@@ -30,7 +30,7 @@ function Header() {
         }}
       >
         Log out
-      </Button>
+      </Button> */}
     </header>
   );
 }
