@@ -4,114 +4,124 @@
 
 interface Issue {
   id: string
-  buzzerType: string
+  accountnumber: string
   category: string
-  requestTime: string
-  urgency: string
-  closeTime: string
-  dueTime: string
+  sysaidID: string
+  assignedSysaidResolver: string
+  sysaidTicketLogDuration: string
+  Impact: string
   status: "Pending" | "Resolved" | "In Progress"
 }
 
 const sampleIssues: Issue[] = [
   {
     id: "1",
-    buzzerType: "Panic Button",
+    accountnumber: "11022033030",
     category: "EPAC",
-    requestTime: "06/26/2025 08:31:47",
-    urgency: "500M",
-    closeTime: "Toyota Honda",
-    dueTime: "Hugo Odegbami",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
     status: "Pending",
   },
   {
     id: "2",
-    buzzerType: "Panic Button",
+    accountnumber: "11022033030",
     category: "EPAC",
-    requestTime: "06/24/2025 15:54:55",
-    urgency: "250M",
-    closeTime: "Volvo B7R",
-    dueTime: "Ezerate Onome",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
     status: "Pending",
   },
   {
     id: "3",
-    buzzerType: "Teams Channel",
+    accountnumber: "11022033030",
     category: "EPAC",
-    requestTime: "06/24/2025 14:44:54",
-    urgency: "550M",
-    closeTime: "Solania Gminicity",
-    dueTime: "Gbadebo Johnson",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
     status: "Pending",
   },
   {
     id: "4",
-    buzzerType: "Panic Button",
+    accountnumber: "11022033030",
     category: "EPAC",
-    requestTime: "06/24/2025 13:34:53",
-    urgency: "120M",
-    closeTime: "BYD k9",
-    dueTime: "Alaba Seun",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
     status: "Pending",
   },
   {
     id: "5",
-    buzzerType: "Teams Channel",
+    accountnumber: "11022033030",
     category: "EPAC",
-    requestTime: "06/24/2025 12:24:52",
-    urgency: "230M",
-    closeTime: "Yutong ZK6120",
-    dueTime: "Ebioma Babatunde",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
     status: "Pending",
   },
   {
     id: "6",
-    buzzerType: "Teams Channel",
+    accountnumber: "11022033030",
     category: "EPAC",
-    requestTime: "06/24/2025 11:14:51",
-    urgency: "650M",
-    closeTime: "Toyota Coaster",
-    dueTime: "Ilemobade Ajose",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
     status: "Pending",
   },
   {
     id: "7",
-    buzzerType: "Teams Channel",
+    accountnumber: "11022033030",
     category: "EPAC",
-    requestTime: "06/24/2025 10:04:50",
-    urgency: "450M",
-    closeTime: "Iveco Urbanway",
-    dueTime: "Okorie Austin",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
     status: "Pending",
   },
-    {
+  {
     id: "8",
-    buzzerType: "Teams Channel",
+    accountnumber: "11022033030",
     category: "EPAC",
-    requestTime: "06/24/2025 12:24:52",
-    urgency: "230M",
-    closeTime: "Yutong ZK6120",
-    dueTime: "Ebioma Babatunde",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
     status: "Pending",
   },
   {
     id: "9",
-    buzzerType: "Teams Channel",
+    accountnumber: "11022033030",
     category: "EPAC",
-    requestTime: "06/24/2025 11:14:51",
-    urgency: "650M",
-    closeTime: "Toyota Coaster",
-    dueTime: "Ilemobade Ajose",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
     status: "Pending",
   },
   {
     id: "10",
-    buzzerType: "Teams Channel",
+    accountnumber: "11022033030",
     category: "EPAC",
-    requestTime: "06/24/2025 10:04:50",
-    urgency: "450M",
-    closeTime: "Iveco Urbanway",
-    dueTime: "Okorie Austin",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
+    status: "Pending",
+  },
+  {
+    id: "11",
+    accountnumber: "11022033030",
+    category: "EPAC",
+    sysaidID: "123-SWA-2333",
+    assignedSysaidResolver: "Ojo Tolu",
+    sysaidTicketLogDuration: "48 Hours",
+    Impact: "High",
     status: "Pending",
   },
 ]
@@ -156,17 +166,12 @@ const MyIssues = () => {
             <table className="w-full border-collapse">
               <thead className="sticky top-0 z-10">
                 <tr>
-                  <th
-                    className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200"
-                    style={{ color: "#00567B" }}
-                  >
-                    Buzzer Type
-                  </th>
+                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200"style={{ color: "#00567B" }}>Account Number</th>
                   <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Category</th>
-                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Request Time</th>
-                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Urgency</th>
-                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Close Time</th>
-                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Due Time</th>
+                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Sysaid ID</th>
+                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Assigned sysaid resolver</th>
+                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Sysaid ticket log duration</th>
+                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Impact</th>
                   <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Status</th>
                 </tr>
               </thead>
@@ -177,17 +182,12 @@ const MyIssues = () => {
                     className="border-b border-gray-200 hover:bg-gray-100 transition-colors duration-150"
                     style={{ backgroundColor: "#F7F7F7" }}
                   >
-                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.buzzerType}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.accountnumber}</td>
                     <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.category}</td>
-                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">
-                      <div className="flex flex-col">
-                        <span className="text-sm text-gray-900 font-medium">{issue.requestTime.split(" ")[0]}</span>
-                        <span className="text-xs text-gray-500">{issue.requestTime.split(" ")[1]}</span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.urgency}</td>
-                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.closeTime}</td>
-                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.dueTime}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.sysaidID}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.assignedSysaidResolver}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.sysaidTicketLogDuration}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.Impact}</td>
                     <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">
                       <span className={getStatusClass(issue.status)}>{issue.status}</span>
                     </td>
