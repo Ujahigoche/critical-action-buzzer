@@ -1,4 +1,4 @@
-import { panicSchema } from "@/lib/schemas";
+import { panicSchema, sysaid_ticket_log_options } from "@/lib/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -43,9 +43,9 @@ export default function PanicForm() {
       account_number: "",
       impact: undefined,
       description: "",
-      current_resolver: "",
-      urgency: undefined,
       sysaid_ticket: "",
+      assigned_sysaid_resolver: "",
+      sysaid_ticket_log_duration: undefined
     },
   });
 
@@ -131,7 +131,7 @@ export default function PanicForm() {
         {/* Duration */}
         <FormField
           control={form.control}
-          name="category"
+          name="sysaid_ticket_log_duration"
           render={({ field }) => (
             <FormItem className="col-span-2">
               <FormLabel className="font-semibold text-black">
@@ -144,10 +144,11 @@ export default function PanicForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value="48">48 Hours</SelectItem>
-                  <SelectItem value="72">72 Hours</SelectItem>
-                  <SelectItem value="96">96 Hours</SelectItem>
-                  <SelectItem value="120">120 Hours</SelectItem>
+                  {sysaid_ticket_log_options.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -226,7 +227,7 @@ export default function PanicForm() {
         {/* current resolver */}
         <FormField
           control={form.control}
-          name="current_resolver"
+          name="assigned_sysaid_resolver"
           render={({ field }) => (
             <FormItem className="col-span-2 sm:col-span-1">
               <FormLabel className="font-semibold text-black">

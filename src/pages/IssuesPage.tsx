@@ -10,6 +10,8 @@ interface Issue {
   assignedSysaidResolver: string
   sysaidTicketLogDuration: string
   Impact: string
+  resolver: string
+  comments: string
   status: "Pending" | "Resolved" | "In Progress"
 }
 
@@ -22,6 +24,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
   {
@@ -32,6 +36,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
   {
@@ -42,6 +48,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
   {
@@ -52,6 +60,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
   {
@@ -62,6 +72,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
   {
@@ -72,6 +84,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
   {
@@ -82,6 +96,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
   {
@@ -92,6 +108,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
   {
@@ -102,6 +120,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
   {
@@ -112,6 +132,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
   {
@@ -122,6 +144,8 @@ const sampleIssues: Issue[] = [
     assignedSysaidResolver: "Ojo Tolu",
     sysaidTicketLogDuration: "48 Hours",
     Impact: "High",
+    resolver: "TOLU OJO",
+    comments: "I LOVE GIRLS MUAH",
     status: "Pending",
   },
 ]
@@ -172,6 +196,8 @@ const MyIssues = () => {
                   <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Assigned sysaid resolver</th>
                   <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Sysaid ticket log duration</th>
                   <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Impact</th>
+                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Resolver</th>
+                  <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Comments</th>
                   <th className="px-6 py-4 text-left text-sm font-bold uppercase tracking-wide bg-white border-b border-gray-200" style={{ color: "#00567B" }}>Status</th>
                 </tr>
               </thead>
@@ -188,6 +214,8 @@ const MyIssues = () => {
                     <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.assignedSysaidResolver}</td>
                     <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.sysaidTicketLogDuration}</td>
                     <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.Impact}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.resolver}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{issue.comments}</td>
                     <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">
                       <span className={getStatusClass(issue.status)}>{issue.status}</span>
                     </td>
@@ -204,3 +232,5 @@ const MyIssues = () => {
 }
 
 export default MyIssues
+
+

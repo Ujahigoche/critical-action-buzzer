@@ -46,3 +46,35 @@ export type PanicResponse = {
   panic_report_msg: string;
   status_code: number;
 };
+
+export type PanicReport = {
+  id: number;
+  submitted_by_email: string;
+  submitted_by: string;
+  category: string;
+  description: string;
+  account_number: string;
+  sysaid_ticket: string;
+  assigned_sysaid_resolver: string;
+  sysaid_ticket_log_duration: string;
+  impact: string;
+  status: string;
+  created_at: string;
+  resolved_by: string;
+  resolved_at: string | null;
+  resolver_comments: string;
+};
+
+export type GetAllPanics = {
+  success: boolean;
+  message: string;
+  status_code: number;
+  data: PanicReport[];
+};
+
+export type PanicQueryParams = {
+  searchTerm?: string;
+  category?: string;
+  sysaidTicket?: string;
+};
+

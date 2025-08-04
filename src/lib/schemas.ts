@@ -33,22 +33,22 @@ export const ImpactOptions = [
   { label: "Affects only me",               value: "AffectsMe" },
 ] as const;
 
-export const UrgencyOptions = [
-  { label: "Low",      value: "Low" },
-  { label: "Medium",   value: "Medium" },
-  { label: "High",     value: "High" },
-  { label: "Critical", value: "Critical" },
+export const sysaid_ticket_log_options = [
+  { label: "48 Hours",      value: "Hours48" },
+  { label: "72 Hours",      value: "Hours72" },
+  { label: "96 Hours",      value: "Hours96" },
+  { label: "120 Hours",     value: "Hours120" },
 ] as const;
-
 // helper types for Zod
 export type CategoryValue = typeof CategoryOptions[number]["value"];
 export type ImpactValue   = typeof ImpactOptions  [number]["value"];
-export type UrgencyValue  = typeof UrgencyOptions [number]["value"];
+export type sysaid_ticket_log   = typeof sysaid_ticket_log_options  [number]["value"];
+
 
 // extract the literal tuple of values for z.enum()
 const categoryValues = CategoryOptions.map((o) => o.value) as CategoryValue[];
 const impactValues   = ImpactOptions  .map((o) => o.value) as ImpactValue[];
-const urgencyValues  = UrgencyOptions .map((o) => o.value) as UrgencyValue[];
+const sysaid_ticket_log_values   = sysaid_ticket_log_options.map((o) => o.value) as sysaid_ticket_log[];
 
 export const panicSchema = z
   .object({
@@ -72,45 +72,21 @@ export const panicSchema = z
       error: "Please select a valid Impact Level",
     }),
 
-    urgency: z.enum(urgencyValues, {
-      error: "Please select a valid Urgency",
-    }),
-
     sysaid_ticket: z
       .string()
       .min(7, "Sys Aid ticket ID must be at least 7 digits")
       .regex(/^\d+$/, "Must contain only numbers"),
 
     // Added current_resolver field
-    current_resolver: z
-      .string()
-      .min(2, "Current resolver must be at least 2 characters")
-      .max(100, "Current resolver cannot exceed 100 characters"),
-  })
-  .refine(
-    (data) => {
-      // Custom validation: Critical issues must have detailed descriptions
-      if (data.urgency === "Critical" && data.description.length < 30) {
-        return false;
-      }
-      return true;
-    },
-    {
-      message: "Critical issues require at least 30 characters description",
-      path: ["description"],
-    }
-  )
-  // 2. High urgency with low impact doesn't make sense
-  .refine(
-    (data) => {
-      if (data.urgency === "High" && data.impact === "AffectsMe") {
-        return false;
-      }
-      return true;
-    },
-    {
-      message:
-        "High urgency issues should typically affect more than just one person",
-      path: ["urgency"],
-    }
-  );
+      assigned_sysaid_resolver: z
+        .string()
+        .min(2, "Current resolver must be at least 2 characters")
+        .max(100, "Current resolver cannot exceed 100 characters"),
+      sysaid_ticket_log_duration: z.enum(sysaid_ticket_log_values, {
+        error: "Please select a valid SysAid Ticket Log Duration",
+      }),
+    })
+
+    // sysaid_ticket_log_duration: z.enum(sysaid_ticket_log_options, {
+    //     error: "Please select a valid Impact Level",
+    //   }),
